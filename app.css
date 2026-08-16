@@ -1,0 +1,763 @@
+:root {
+  --bg: #f3f4f6;
+  --card: #ffffff;
+  --ink: #1f2937;
+  --muted: #6b7280;
+  --line: #d1d5db;
+  --brand: #1f2937;
+  --accent: #16a34a;
+  --accent-dark: #15803d;
+  --danger: #b91c1c;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: Arial, Helvetica, sans-serif; }
+body { min-height: 100vh; }
+button, input, select, textarea { font: inherit; }
+button { -webkit-tap-highlight-color: transparent; }
+
+.app-shell { width: min(100%, 760px); margin: 0 auto; padding: 16px 14px 80px; }
+.app-header { display:flex; align-items:center; gap:12px; padding: 10px 2px 18px; }
+.app-logo { width:68px; height:56px; object-fit:contain; background:white; border-radius:8px; }
+.app-title h1 { margin:0; font-size:1.35rem; }
+.app-title p { margin:3px 0 0; color:var(--muted); font-size:.92rem; }
+
+.screen { display:none; }
+.screen.active { display:block; }
+
+.hero-card, .form-card, .status-card {
+  background:var(--card); border:1px solid #e5e7eb; border-radius:16px; box-shadow:0 5px 20px rgba(0,0,0,.05);
+}
+.hero-card { padding:20px; }
+.hero-card h2 { margin:0 0 8px; font-size:1.25rem; }
+.hero-card p { margin:0 0 18px; color:var(--muted); line-height:1.45; }
+.job-grid { display:grid; gap:12px; }
+.job-choice {
+  width:100%; min-height:80px; display:flex; align-items:center; gap:14px; text-align:left;
+  padding:16px; border:1px solid var(--line); background:white; border-radius:14px; cursor:pointer;
+}
+.job-choice:active { transform:scale(.995); }
+.job-icon { font-size:2rem; width:44px; text-align:center; }
+.job-choice strong { display:block; font-size:1rem; margin-bottom:4px; }
+.job-choice small { color:var(--muted); line-height:1.35; }
+
+.form-topbar { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px; }
+.back-btn { border:0; background:transparent; font-weight:700; padding:10px 4px; cursor:pointer; }
+.form-title { font-weight:800; text-align:right; }
+.form-card { padding:16px; margin-bottom:14px; }
+.form-card h3 { margin:0 0 14px; font-size:1rem; }
+.form-card .section-note { margin:-8px 0 12px; color:var(--muted); font-size:.85rem; }
+
+.field-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.field-grid.one { grid-template-columns:1fr; }
+.field-grid.three { grid-template-columns:repeat(3,1fr); }
+.field { min-width:0; }
+.field.full { grid-column:1 / -1; }
+label { display:block; font-size:.82rem; font-weight:700; margin:0 0 6px; }
+input, select, textarea {
+  width:100%; min-height:48px; border:1px solid #cbd5e1; border-radius:10px; padding:11px 12px;
+  background:white; color:var(--ink); outline:none;
+}
+textarea { min-height:110px; resize:vertical; line-height:1.4; }
+input:focus, select:focus, textarea:focus { border-color:#64748b; box-shadow:0 0 0 3px rgba(100,116,139,.12); }
+.helper { color:var(--muted); font-size:.78rem; margin-top:5px; }
+
+.parts-wrap { overflow-x:auto; }
+.parts-table { width:100%; border-collapse:collapse; min-width:560px; }
+.parts-table th, .parts-table td { border-bottom:1px solid #e5e7eb; padding:7px 5px; text-align:left; vertical-align:middle; }
+.parts-table th { font-size:.78rem; color:var(--muted); }
+.parts-table input { min-height:42px; }
+.icon-btn { border:1px solid #fecaca; color:var(--danger); background:#fff; border-radius:8px; min-width:42px; min-height:42px; cursor:pointer; }
+.add-row-btn { border:1px dashed #94a3b8; background:#f8fafc; border-radius:10px; padding:10px 12px; font-weight:700; margin-top:10px; cursor:pointer; }
+
+.sig-box { border:1px solid #cbd5e1; border-radius:12px; background:#fff; padding:8px; }
+.signature-canvas { width:100%; height:150px; display:block; touch-action:none; border-radius:8px; background:#fff; }
+.sig-actions { display:flex; justify-content:flex-end; margin-top:6px; }
+.clear-sig { border:0; background:#f3f4f6; border-radius:8px; padding:8px 10px; font-size:.82rem; cursor:pointer; }
+
+.check-list { display:grid; gap:10px; }
+.check-item { display:grid; grid-template-columns:1.6fr 1fr; gap:10px; align-items:center; padding:10px; border:1px solid #e5e7eb; border-radius:10px; }
+.check-item span { font-size:.9rem; line-height:1.3; }
+
+.form-actions { display:grid; gap:10px; margin-top:16px; }
+.primary-btn, .secondary-btn, .danger-btn {
+  min-height:52px; border-radius:12px; font-weight:800; cursor:pointer; padding:10px 16px;
+}
+.primary-btn { background:var(--accent); color:white; border:1px solid var(--accent); }
+.primary-btn:hover { background:var(--accent-dark); }
+.secondary-btn { background:white; color:var(--ink); border:1px solid #cbd5e1; }
+.danger-btn { background:#fff; color:var(--danger); border:1px solid #fecaca; }
+
+.email-strip { padding:12px; background:#f8fafc; border:1px solid #e5e7eb; border-radius:10px; }
+
+.modal { position:fixed; inset:0; background:rgba(17,24,39,.78); display:none; z-index:1000; }
+.modal.open { display:block; }
+.modal-panel { height:100%; background:#eef2f7; overflow:auto; padding:14px; }
+.modal-header { position:sticky; top:0; z-index:3; background:#eef2f7; display:flex; justify-content:space-between; align-items:center; gap:10px; padding:4px 0 12px; }
+.modal-header h2 { margin:0; font-size:1.05rem; }
+.preview-pages { display:grid; gap:14px; justify-items:center; }
+.preview-pages img { width:min(100%, 760px); height:auto; background:white; box-shadow:0 3px 18px rgba(0,0,0,.2); }
+.modal-actions { position:sticky; bottom:0; margin-top:14px; background:#eef2f7; padding:12px 0 4px; display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; }
+.loading-note { text-align:center; padding:30px; color:var(--muted); }
+
+.toast { position:fixed; left:50%; bottom:20px; transform:translateX(-50%); z-index:2000; max-width:90%; background:#111827; color:white; padding:12px 16px; border-radius:10px; display:none; box-shadow:0 8px 30px rgba(0,0,0,.25); }
+.toast.show { display:block; }
+
+/* Off-screen A4 PDF templates */
+#print-root { position:absolute; left:-12000px; top:0; width:794px; pointer-events:none; }
+.pdf-page {
+  width:794px; height:1123px; background:#fff; color:#111; padding:28px 34px; position:relative;
+  font-family:Arial, Helvetica, sans-serif; font-size:13px; overflow:hidden;
+}
+.pdf-page + .pdf-page { margin-top:20px; }
+.pdf-header { display:grid; grid-template-columns:140px 1fr 190px; align-items:start; gap:12px; margin-bottom:14px; }
+.pdf-header img { width:115px; height:90px; object-fit:contain; }
+.pdf-company { text-align:center; }
+.pdf-company h1 { margin:6px 0 2px; font-size:28px; letter-spacing:.2px; }
+.pdf-company .sub { font-weight:700; font-size:13px; }
+.pdf-contact { text-align:center; font-size:12px; line-height:1.25; font-weight:700; }
+.pdf-title { text-align:center; font-weight:800; font-size:22px; margin:4px 0 12px; }
+.pdf-title.small { font-size:19px; }
+.pdf-job-card-title { border:2px solid #333; display:inline-block; padding:4px 14px; font-size:19px; font-weight:800; }
+.pdf-job-card-heading { text-align:center; margin-bottom:10px; }
+
+.pdf-table { width:100%; border-collapse:collapse; table-layout:fixed; }
+.pdf-table td, .pdf-table th { border:1px solid #333; padding:4px 6px; vertical-align:top; }
+.pdf-table th { font-weight:800; background:#ececec; }
+.pdf-label { font-weight:700; }
+.pdf-value { min-height:18px; white-space:pre-wrap; word-break:break-word; }
+.pdf-section-label { font-weight:800; text-transform:uppercase; }
+.pdf-lined-box { border:1px solid #333; min-height:190px; padding:8px; white-space:pre-wrap; background-image:linear-gradient(to bottom, transparent 27px, #b9b9b9 28px); background-size:100% 28px; line-height:28px; }
+.pdf-lined-box.medium { min-height:150px; }
+.pdf-lined-box.small { min-height:100px; }
+.pdf-spacer { height:12px; }
+.pdf-signatures { display:grid; grid-template-columns:1fr 1fr; gap:28px; margin-top:18px; }
+.pdf-sign-block { border-top:1px solid #333; padding-top:4px; min-height:80px; }
+.pdf-sign-image { max-width:210px; max-height:70px; object-fit:contain; display:block; }
+.pdf-footer { position:absolute; left:34px; right:34px; bottom:28px; }
+.pdf-footer-grid { display:grid; grid-template-columns:1fr 1.25fr 1fr; border:1px solid #333; }
+.pdf-footer-grid > div { padding:6px; border-right:1px solid #333; }
+.pdf-footer-grid > div:last-child { border-right:0; }
+
+.trip-check-table th:nth-child(1) { width:65%; }
+.trip-check-table th:nth-child(2), .trip-check-table th:nth-child(3), .trip-check-table th:nth-child(4) { width:11.66%; text-align:center; }
+.trip-check-table td:not(:first-child) { text-align:center; font-weight:800; }
+.trip-check-table td { padding:3px 5px; height:28px; }
+
+.pdf-muted { color:#444; }
+.pdf-amount { text-align:right; }
+.pdf-number { text-align:center; font-weight:800; color:#a94442; font-size:16px; }
+.pdf-compact td, .pdf-compact th { padding:3px 5px; }
+
+@media (max-width:640px) {
+  .app-shell { padding:10px 10px 70px; }
+  .field-grid, .field-grid.three { grid-template-columns:1fr; }
+  .check-item { grid-template-columns:1fr; }
+  .modal-actions { grid-template-columns:1fr; }
+  .app-header { padding-bottom:12px; }
+}
+
+/* =========================================================
+   V3 GitHub Pages polish
+   These rules only style the phone/web interface.
+   PDF templates and their content remain unchanged.
+   ========================================================= */
+:root {
+  --bg: #eef1f4;
+  --card: #ffffff;
+  --ink: #1c1f23;
+  --muted: #69717c;
+  --line: #d9dee5;
+  --brand: #171717;
+  --accent: #c62828;
+  --accent-dark: #9f1f1f;
+  --danger: #b91c1c;
+}
+
+html { background:#eef1f4; }
+body {
+  background:
+    radial-gradient(circle at top right, rgba(198,40,40,.06), transparent 340px),
+    linear-gradient(180deg, #f6f7f9 0, #edf0f3 100%);
+}
+
+.app-shell { width:min(100%, 920px); padding:18px 16px 90px; }
+
+.app-header {
+  margin:0 0 16px;
+  padding:16px 18px;
+  border-radius:18px;
+  background:linear-gradient(135deg, #111 0%, #282828 100%);
+  box-shadow:0 10px 30px rgba(0,0,0,.12);
+}
+.app-logo {
+  width:76px;
+  height:64px;
+  padding:5px;
+  border-radius:12px;
+  box-shadow:0 2px 9px rgba(0,0,0,.22);
+}
+.app-title h1 { color:#fff; font-size:1.55rem; letter-spacing:-.02em; }
+.app-title p { color:#d7d7d7; font-size:.92rem; }
+
+.hero-card, .form-card, .status-card {
+  border:1px solid rgba(0,0,0,.07);
+  border-radius:18px;
+  box-shadow:0 7px 24px rgba(15,23,42,.06);
+}
+.hero-card { padding:22px; }
+.hero-card h2 { font-size:1.35rem; }
+
+.job-grid { grid-template-columns:repeat(3, minmax(0,1fr)); gap:14px; }
+.job-choice {
+  min-height:150px;
+  align-items:flex-start;
+  flex-direction:column;
+  justify-content:center;
+  padding:18px;
+  border:1px solid #dfe3e8;
+  box-shadow:0 2px 8px rgba(15,23,42,.03);
+  transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+}
+.job-choice:hover {
+  transform:translateY(-2px);
+  border-color:#c6cbd2;
+  box-shadow:0 8px 20px rgba(15,23,42,.08);
+}
+.job-icon {
+  display:grid;
+  place-items:center;
+  width:48px;
+  height:48px;
+  background:#f3f4f6;
+  border-radius:13px;
+  font-size:1.7rem;
+}
+.job-choice strong { font-size:1.02rem; }
+
+.form-topbar {
+  position:sticky;
+  top:0;
+  z-index:20;
+  margin:0 -4px 14px;
+  padding:9px 4px;
+  background:rgba(238,241,244,.94);
+  backdrop-filter:blur(8px);
+}
+.back-btn {
+  color:#30343a;
+  border:1px solid #d5dae1;
+  background:#fff;
+  border-radius:10px;
+  padding:9px 12px;
+  box-shadow:0 2px 7px rgba(0,0,0,.04);
+}
+.form-title { font-size:1.05rem; }
+.form-card { padding:20px; margin-bottom:16px; }
+.form-card h3 {
+  font-size:1.03rem;
+  padding-bottom:11px;
+  margin-bottom:16px;
+  border-bottom:1px solid #edf0f2;
+}
+
+label { color:#333840; letter-spacing:.005em; }
+input, select, textarea {
+  border-color:#d2d7de;
+  background:#fff;
+  transition:border-color .15s ease, box-shadow .15s ease;
+}
+input:hover, select:hover, textarea:hover { border-color:#b9c0c9; }
+input:focus, select:focus, textarea:focus {
+  border-color:#555d67;
+  box-shadow:0 0 0 3px rgba(85,93,103,.12);
+}
+
+.primary-btn {
+  background:var(--accent);
+  border-color:var(--accent);
+  box-shadow:0 4px 12px rgba(198,40,40,.18);
+}
+.primary-btn:hover { background:var(--accent-dark); border-color:var(--accent-dark); }
+.secondary-btn:hover { background:#f8f9fa; }
+.add-row-btn:hover { background:#f0f2f5; }
+
+.parts-table th {
+  background:#f7f8fa;
+  color:#525963;
+  border-bottom:1px solid #dfe3e8;
+}
+
+.check-item { background:#fbfbfc; }
+.sig-box { box-shadow:inset 0 0 0 1px rgba(255,255,255,.7); }
+
+@media (max-width:760px) {
+  .app-shell { padding:10px 10px 75px; }
+  .app-header { margin-bottom:12px; padding:13px 14px; border-radius:15px; }
+  .app-logo { width:62px; height:54px; }
+  .app-title h1 { font-size:1.25rem; }
+  .app-title p { font-size:.8rem; line-height:1.25; }
+  .hero-card { padding:16px; }
+  .job-grid { grid-template-columns:1fr; gap:10px; }
+  .job-choice {
+    min-height:82px;
+    flex-direction:row;
+    align-items:center;
+    justify-content:flex-start;
+    padding:14px;
+  }
+  .job-icon { flex:0 0 46px; width:46px; height:46px; }
+  .form-card { padding:15px; border-radius:14px; }
+  .form-topbar { padding-top:6px; }
+}
+
+/* =========================================================
+   V4 reliability updates
+   - signatures are locked until explicitly enabled
+   - larger signing area for phones
+   - multi-page PDF continuation support
+   ========================================================= */
+
+/* Safer signature capture: scrolling over a locked signature box behaves
+   like normal page scrolling. Drawing only activates after Add/Edit Signature. */
+.sig-box {
+  border:1px solid #cbd5e1;
+  border-radius:14px;
+  background:#fff;
+  padding:10px;
+  transition:border-color .15s ease, box-shadow .15s ease;
+}
+.signature-stage {
+  position:relative;
+  min-height:220px;
+  border:1px dashed #b8c0ca;
+  border-radius:10px;
+  overflow:hidden;
+  background:
+    linear-gradient(180deg, rgba(248,250,252,.92), rgba(255,255,255,.98)),
+    #fff;
+}
+.signature-canvas {
+  width:100%;
+  height:220px;
+  display:block;
+  border-radius:10px;
+  background:#fff;
+  pointer-events:none;
+  touch-action:pan-y;
+}
+.signature-lock-note {
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+  text-align:center;
+  color:#6b7280;
+  font-size:.86rem;
+  line-height:1.4;
+  background:rgba(248,250,252,.78);
+  pointer-events:none;
+}
+.sig-box.is-editing {
+  border-color:#c62828;
+  box-shadow:0 0 0 3px rgba(198,40,40,.10);
+}
+.sig-box.is-editing .signature-stage { border-style:solid; border-color:#c62828; }
+.sig-box.is-editing .signature-canvas {
+  pointer-events:auto;
+  touch-action:none;
+  cursor:crosshair;
+}
+.sig-box.is-editing .signature-lock-note { display:none; }
+.sig-box.has-signature:not(.is-editing) .signature-lock-note {
+  align-items:flex-end;
+  justify-content:flex-end;
+  padding:8px 10px;
+  background:transparent;
+  font-size:.74rem;
+  color:#69717c;
+}
+.sig-box.has-signature:not(.is-editing) .signature-lock-note strong { display:none; }
+.sig-box.has-signature:not(.is-editing) .signature-lock-note::before { content:'Signature saved • locked'; }
+.sig-box.has-signature:not(.is-editing) .signature-lock-note { font-size:0; }
+.sig-box.has-signature:not(.is-editing) .signature-lock-note::before { font-size:.74rem; }
+.sig-actions {
+  display:grid;
+  grid-template-columns:1.5fr 1fr 1fr;
+  gap:8px;
+  margin-top:10px;
+}
+.edit-sig, .clear-sig, .done-sig {
+  min-height:44px;
+  border-radius:9px;
+  padding:8px 10px;
+  font-size:.84rem;
+  font-weight:800;
+  cursor:pointer;
+}
+.edit-sig {
+  border:1px solid #c62828;
+  background:#fff;
+  color:#a61f1f;
+}
+.done-sig {
+  border:1px solid #15803d;
+  background:#15803d;
+  color:#fff;
+}
+.clear-sig {
+  border:1px solid #d8dde4;
+  background:#f7f8fa;
+  color:#4b5563;
+}
+.edit-sig:disabled, .clear-sig:disabled, .done-sig:disabled {
+  opacity:.45;
+  cursor:not-allowed;
+}
+
+/* Review pages now show page numbers when a long parts list creates
+   continuation pages. */
+.preview-page {
+  width:min(100%, 760px);
+  display:grid;
+  justify-items:center;
+  gap:7px;
+}
+.preview-page img {
+  width:100%;
+  height:auto;
+  background:#fff;
+  box-shadow:0 3px 18px rgba(0,0,0,.2);
+}
+.preview-page-label {
+  padding:5px 10px;
+  border-radius:999px;
+  background:#dfe4ea;
+  color:#4b5563;
+  font-size:.76rem;
+  font-weight:800;
+}
+
+/* PDF continuation pages */
+.pdf-page td, .pdf-page th {
+  overflow-wrap:anywhere;
+  word-break:break-word;
+}
+.pdf-dynamic-footer[hidden], .pdf-continue-note[hidden] { display:none !important; }
+.pdf-continue-note {
+  position:absolute;
+  left:34px;
+  right:34px;
+  bottom:30px;
+  border:1px solid #777;
+  padding:8px 10px;
+  text-align:center;
+  font-weight:700;
+  background:#f3f3f3;
+}
+.pdf-continuation-header {
+  display:grid;
+  grid-template-columns:105px 1fr 165px;
+  gap:14px;
+  align-items:center;
+  padding-bottom:14px;
+  margin-bottom:14px;
+  border-bottom:2px solid #333;
+}
+.pdf-continuation-header img {
+  width:95px;
+  height:76px;
+  object-fit:contain;
+}
+.pdf-continuation-title {
+  font-size:20px;
+  line-height:1.1;
+  font-weight:800;
+}
+.pdf-continuation-subtitle {
+  margin-top:5px;
+  font-size:14px;
+  font-weight:700;
+  color:#444;
+}
+.pdf-continuation-customer {
+  margin-top:5px;
+  font-size:12px;
+  color:#333;
+}
+.pdf-continuation-meta {
+  text-align:right;
+  font-size:12px;
+  line-height:1.45;
+  font-weight:700;
+}
+.pdf-continuation-table td,
+.pdf-continuation-table th {
+  padding:5px 6px;
+  font-size:12.5px;
+  line-height:1.25;
+}
+.pdf-generated-footer-slot {
+  margin-top:12px;
+}
+
+@media (max-width:640px) {
+  .signature-stage { min-height:245px; }
+  .signature-canvas { height:245px; }
+  .sig-actions { grid-template-columns:1fr 1fr; }
+  .edit-sig { grid-column:1 / -1; }
+  .done-sig, .clear-sig { width:100%; }
+}
+
+/* Reserve room for the first-page continuation message so it never sits on
+   top of the final visible parts row. */
+.pdf-page.pdf-has-continue-note { padding-bottom:82px; }
+.pdf-dynamic-footer .pdf-sign-image,
+.pdf-generated-footer-slot .pdf-sign-image {
+  width:210px;
+  height:70px;
+  max-width:210px;
+  max-height:70px;
+  object-fit:contain;
+}
+
+/* =========================================================
+   V5 professional exported-document layout
+   =========================================================
+   The data-entry screens are unchanged. These rules only affect the
+   generated Breakdown Job Card / Technician Report PDF pages.
+*/
+.pdf-v5-page.pdf-business-page {
+  padding: 26px 32px 56px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  line-height: 1.3;
+  overflow: hidden;
+}
+
+.pdf-business-header {
+  display: grid;
+  grid-template-columns: 92px 1fr 190px;
+  gap: 14px;
+  align-items: center;
+  min-height: 86px;
+  padding-bottom: 10px;
+  border-bottom: 3px solid #202020;
+}
+.pdf-business-logo-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+.pdf-business-logo-wrap img {
+  width: 82px;
+  height: 66px;
+  object-fit: contain;
+}
+.pdf-business-heading { min-width: 0; }
+.pdf-business-company {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .11em;
+  color: #555;
+}
+.pdf-business-title {
+  margin-top: 3px;
+  font-size: 21px;
+  line-height: 1.1;
+  font-weight: 900;
+  letter-spacing: .015em;
+  color: #151515;
+}
+.pdf-business-subtitle {
+  margin-top: 4px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #666;
+}
+.pdf-business-meta {
+  text-align: right;
+  font-size: 11px;
+  line-height: 1.45;
+  color: #333;
+}
+.pdf-business-meta strong {
+  display: inline-block;
+  margin-bottom: 2px;
+  color: #a94442;
+  font-size: 14px;
+}
+
+.pdf-business-context {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 10px 0 12px;
+  border: 1px solid #aaa;
+  background: #f7f7f7;
+}
+.pdf-business-context > div {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  gap: 8px;
+  min-width: 0;
+  padding: 6px 8px;
+}
+.pdf-business-context > div + div { border-left: 1px solid #bbb; }
+.pdf-business-context span {
+  color: #666;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+}
+.pdf-business-context strong {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 11.5px;
+}
+
+.pdf-business-body { padding-bottom: 2px; }
+.pdf-business-section {
+  margin: 0 0 10px;
+  break-inside: avoid;
+}
+.pdf-business-section-title {
+  padding: 5px 8px 5px 9px;
+  border: 1px solid #595959;
+  border-bottom: 0;
+  border-left: 5px solid #a94442;
+  background: #e9e9e9;
+  font-size: 11.5px;
+  line-height: 1.2;
+  font-weight: 900;
+  letter-spacing: .015em;
+  color: #171717;
+}
+.pdf-business-section-content { min-width: 0; }
+.pdf-business-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.pdf-business-table th,
+.pdf-business-table td {
+  border: 1px solid #595959;
+  padding: 4px 6px;
+  vertical-align: top;
+  font-size: 11px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+.pdf-business-table th {
+  background: #f0f0f0;
+  font-weight: 800;
+  text-align: left;
+}
+.pdf-key-value-table th {
+  width: 19%;
+  color: #303030;
+}
+.pdf-key-value-table td { width: 31%; }
+.pdf-business-text {
+  min-height: 54px;
+  padding: 7px 8px;
+  border: 1px solid #595959;
+  background: #fff;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+}
+
+.pdf-business-parts-table thead th,
+.pdf-time-table thead th,
+.pdf-charge-table thead th {
+  background: #dedede;
+  text-align: left;
+  font-weight: 900;
+}
+.pdf-business-parts-table td,
+.pdf-business-parts-table th { padding-top: 5px; padding-bottom: 5px; }
+.pdf-business-empty-row {
+  padding: 11px 8px !important;
+  text-align: center;
+  color: #666;
+  font-style: italic;
+}
+.pdf-business-oversize-row td { font-size: 9.5px; }
+.pdf-amount { text-align: right !important; }
+
+.pdf-business-completion-group {
+  break-inside: avoid;
+  margin-top: 2px;
+}
+.pdf-business-sign-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid #595959;
+  background: #fff;
+}
+.pdf-business-sign-cell {
+  min-height: 94px;
+  padding: 7px 9px;
+  overflow: hidden;
+}
+.pdf-business-sign-cell + .pdf-business-sign-cell { border-left: 1px solid #595959; }
+.pdf-business-sign-cell > strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 10.5px;
+}
+.pdf-business-sign-name {
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  gap: 6px;
+  align-items: baseline;
+  margin-bottom: 4px;
+  font-size: 10.5px;
+}
+.pdf-business-sign-name span {
+  color: #555;
+  font-weight: 700;
+}
+.pdf-business-sign-cell .pdf-sign-image {
+  display: block;
+  width: 100%;
+  max-width: 250px;
+  height: 64px;
+  max-height: 64px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.pdf-business-footer {
+  position: absolute;
+  left: 32px;
+  right: 32px;
+  bottom: 21px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 6px;
+  border-top: 1px solid #999;
+  color: #666;
+  font-size: 9.5px;
+}
+.pdf-business-page-number {
+  flex: 0 0 auto;
+  color: #333;
+  font-size: 10px;
+}
+.pdf-business-next-page-note {
+  margin: 2px 0 10px;
+  padding: 8px 10px;
+  border: 1px solid #b8b8b8;
+  border-left: 5px solid #a94442;
+  background: #f7f7f7;
+  color: #555;
+  font-size: 10.5px;
+  font-weight: 700;
+}
